@@ -1,4 +1,4 @@
-pandas
+pandas==2.3.3
 numpy
 scikit-learn
 scipy
@@ -15,3 +15,5 @@ sqlalchemy
 psycopg2-binary
 pydantic-settings
 requests
+evidently==0.7.23
+openpyxl

@@ -3,10 +3,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 class ProductionRequest(BaseModel):
-    batch_name: str = "demo_batch"
-    model_version: str = "v1.0.0"
-    record_count: int = Field(default=100, ge=1)
-
+    batch_name: str = Field(min_length=1, max_length=100)
 class ProductionResponse(BaseModel):
     batch_id: UUID
     batch_name: str
@@ -14,7 +11,7 @@ class ProductionResponse(BaseModel):
     record_count: int
     is_drift_detected: bool
     overall_psi_score: float
-    health_score: float
+    health_score: float | None = None
     status: str
     run_timestamp: datetime
     model_config = {"from_attributes": True}
@@ -33,7 +30,7 @@ class DriftResponse(BaseModel):
     batch_id: UUID
     overall_psi_score: float
     is_drift_detected: bool
-    health_score: float
+    health_score: float | None = None
     features: list[FeatureDriftResponse]
 
 class HistoryItem(BaseModel):
@@ -44,6 +41,6 @@ class HistoryItem(BaseModel):
     record_count: int
     overall_psi_score: float
     is_drift_detected: bool
-    health_score: float
+    health_score: float | None = None
     status: str
     model_config = {"from_attributes": True}
