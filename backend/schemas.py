@@ -31,6 +31,7 @@ class DriftResponse(BaseModel):
     overall_psi_score: float
     is_drift_detected: bool
     health_score: float | None = None
+    decision: str | None = None
     features: list[FeatureDriftResponse]
 
 class HistoryItem(BaseModel):

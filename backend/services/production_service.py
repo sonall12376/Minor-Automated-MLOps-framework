@@ -103,7 +103,11 @@ def create_demo_batch(db: Session, payload: ProductionRequest):
                     data_type="continuous",
                     psi_score=float(feature["psi"]),
                     ks_p_value=float(feature["ks_pvalue"]),
-                    drift_status=feature["drift_status"].upper().replace(" ", "_"),
+                    drift_status=(
+                        feature["drift_status"].upper().replace(" ", "_")
+                        if feature.get("confirmed_drift") is True
+                        else "MANUAL_REVIEW"
+                        ),
                     baseline_mean=None,
                     batch_mean=None
                 )
