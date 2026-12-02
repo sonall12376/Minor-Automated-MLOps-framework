@@ -69,3 +69,9 @@ artifacts/simulations/
 .env
 .env.*
 !.env.example
+
+# Open-Meteo experimental generated files
+/experiments/open_meteo_training/data/
+/experiments/open_meteo_training/models/
+/experiments/open_meteo_training/reports/
+/experiments/open_meteo_training/pipeline_runs/
