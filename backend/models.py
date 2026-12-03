@@ -17,7 +17,7 @@ class ProductionBatch(Base):
     execution_time_sec: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
     is_drift_detected: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     overall_psi_score: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
-    health_score: Mapped[float] = mapped_column(Float, nullable=False, default=100.0)
+    health_score: Mapped[float | None] = mapped_column(Float, nullable=True, default=None)
     status: Mapped[str] = mapped_column(String(30), nullable=False, default="COMPLETED")
     drift_results: Mapped[list["DriftResult"]] = relationship(back_populates="batch", cascade="all, delete-orphan")
 

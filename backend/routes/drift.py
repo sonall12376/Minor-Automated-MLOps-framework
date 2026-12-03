@@ -8,12 +8,17 @@ from backend.schemas import DriftResponse, FeatureDriftResponse
 router = APIRouter(tags=["Drift"])
 
 def build_response(batch, result):
-    features = [FeatureDriftResponse.model_validate(x) for x in (result.feature_drifts if result else [])]
+    features = [
+        FeatureDriftResponse.model_validate(x)
+        for x in (result.feature_drifts if result else [])
+    ]
+
     return DriftResponse(
         batch_id=batch.batch_id,
         overall_psi_score=batch.overall_psi_score,
         is_drift_detected=batch.is_drift_detected,
         health_score=batch.health_score,
+        decision=result.status if result else None,
         features=features,
     )
 
