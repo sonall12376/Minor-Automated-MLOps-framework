@@ -564,6 +564,254 @@ if simulation_result:
         simulation_result.get("note", "")
     )
 
+# --------------------------------------------------
+# INCIDENT MANAGER
+# --------------------------------------------------
+
+st.divider()
+st.header("🚨 Incident Manager")
+
+st.caption(
+    "View and investigate incidents generated from "
+    "the automated MLOps monitoring pipeline."
+)
+
+try:
+    incident_response = requests.get(
+        f"{API_URL}/incidents",
+        timeout=15
+    )
+
+    if incident_response.status_code == 200:
+
+        incident_data = incident_response.json()
+        incidents = incident_data.get("incidents", [])
+
+        st.metric(
+            "Total Incidents",
+            incident_data.get("total_incidents", len(incidents))
+        )
+
+        if incidents:
+
+            st.subheader("Incident Records")
+
+            for incident in incidents:
+
+                incident_id = incident.get("incident_id", "N/A")
+                severity = incident.get("severity", "N/A")
+                status = incident.get("status", "N/A")
+
+                with st.expander(
+                    f"{incident_id} | {severity} | {status}"
+                ):
+
+                    col1, col2, col3 = st.columns(3)
+
+                    col1.metric(
+                        "Severity",
+                        severity
+                    )
+
+                    col2.metric(
+                        "Status",
+                        status
+                    )
+
+                    col3.metric(
+                        "Confidence",
+                        incident.get("confidence", "N/A")
+                    )
+
+                    st.write(
+                        "**Incident Type:**",
+                        incident.get("incident_type", "N/A")
+                    )
+
+                    st.write(
+                        "**Monitoring Decision:**",
+                        incident.get("monitoring_decision", "N/A")
+                    )
+
+                    st.write(
+                        "**Recommended Action:**",
+                        incident.get("recommended_action", "N/A")
+                    )
+
+                    st.write(
+                        "**Affected Features:**",
+                        ", ".join(incident.get("affected_features", [])) or "None"
+                    )
+
+                    st.write(
+                        "**Conflicting Features:**",
+                        ", ".join(incident.get("conflicting_features", [])) or "None"
+                    )
+
+                    st.write(
+                        "**Data Source:**",
+                        incident.get("data_source", "N/A")
+                    )
+
+                    st.write(
+                        "**Created At:**",
+                        incident.get("created_at", "N/A")
+                    )
+
+                    st.info(
+                        incident.get("note", "No additional notes.")
+                    )
+
+        else:
+            st.success("No incidents found. Your monitoring system has no recorded incidents.")
+
+    else:
+        st.error(
+            f"Incident API returned HTTP {incident_response.status_code}"
+        )
+
+except requests.exceptions.RequestException as error:
+    st.error(f"Could not connect to Incident Manager API: {error}")
+
+
+
+# --------------------------------------------------
+# 11. GEMINI AI COPILOT
+# --------------------------------------------------
+
+st.divider()
+st.header("AI MLOps Copilot")
+
+st.caption(
+    "Ask questions about model decisions, feature drift, "
+    "monitoring reports and recommended actions."
+)
+
+# Initialize chat history
+if "copilot_messages" not in st.session_state:
+    st.session_state["copilot_messages"] = []
+
+# Display previous conversation
+for message in st.session_state["copilot_messages"]:
+
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+        if message.get("mode"):
+            st.caption(f"Response mode: {message['mode']}")
+
+        if message.get("sources"):
+            with st.expander("View retrieved sources"):
+                for source in message["sources"]:
+                    if isinstance(source, dict):
+                        st.write(
+                            f"**[{source.get('reference', '')}] "
+                            f"{source.get('title', 'Source')}**"
+                        )
+                        st.caption(source.get("source", ""))
+                    else:
+                        st.write(source)
+
+# Chat input
+user_question = st.chat_input(
+    "Ask your MLOps Copilot a question..."
+)
+
+if user_question:
+
+    # Display user message
+    st.session_state["copilot_messages"].append({
+        "role": "user",
+        "content": user_question
+    })
+
+    with st.chat_message("user"):
+        st.markdown(user_question)
+
+    # Send question to FastAPI
+    with st.chat_message("assistant"):
+
+        with st.spinner("Analyzing monitoring reports..."):
+
+            try:
+                response = requests.post(
+                    f"{API_URL}/ai-assistant/chat",
+                    json={
+                        "question": user_question,
+                        "run_id": run_id
+                    },
+                    timeout=240
+                )
+
+                response.raise_for_status()
+
+                result = response.json()
+
+                answer = result.get(
+                    "answer",
+                    "No answer was returned."
+                )
+
+                mode = result.get(
+                    "mode",
+                    "Unknown"
+                )
+
+                sources = result.get("sources", [])
+
+                st.markdown(answer)
+
+                st.caption(
+                    f"Response mode: {mode}"
+                )
+
+                if sources:
+                    with st.expander("View retrieved sources"):
+                        for source in sources:
+                            if isinstance(source, dict):
+                                st.write(
+                                    f"**[{source.get('reference', '')}] "
+                                    f"{source.get('title', 'Source')}**"
+                                )
+                                st.caption(
+                                    source.get("source", "")
+                                )
+                            else:
+                                st.write(source)
+
+                # Save assistant response
+                st.session_state["copilot_messages"].append({
+                    "role": "assistant",
+                    "content": answer,
+                    "mode": mode,
+                    "sources": sources
+                })
+
+            except requests.RequestException as error:
+
+                error_message = (
+                    f"Unable to contact the AI Copilot: {error}"
+                )
+
+                st.error(error_message)
+
+                st.session_state["copilot_messages"].append({
+                    "role": "assistant",
+                    "content": error_message
+                })
+
+# Clear chat button
+if st.session_state["copilot_messages"]:
+
+    if st.button("Clear Copilot Chat"):
+        st.session_state["copilot_messages"] = []
+        st.rerun()
+
+
+# --------------------------------------------------
+# 12. SYSTEM INFORMATION
+# --------------------------------------------------
+
 
 # --------------------------------------------------
 # 11. SYSTEM INFORMATION

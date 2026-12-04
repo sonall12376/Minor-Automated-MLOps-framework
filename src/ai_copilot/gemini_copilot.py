@@ -1,4 +1,4 @@
-from copilot import answer_question
+from src.ai_copilot.copilot import answer_question
 import time
 from google.genai import errors
 from pathlib import Path
@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from report_retriever import (
+from src.ai_copilot.report_retriever import (
     get_latest_run,
     build_documents,
     retrieve

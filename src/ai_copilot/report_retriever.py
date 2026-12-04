@@ -4,22 +4,17 @@ import json
 import re
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-
-RUNS_DIR = (
-    PROJECT_ROOT / "artifacts" / "pipeline_runs"
-)
+RUNS_DIR = PROJECT_ROOT / "artifacts" / "pipeline_runs"
 
 
 def load_json(path):
-    with open(path, encoding="utf-8") as file:
+    with open(path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def get_latest_run():
     if not RUNS_DIR.exists():
-        raise FileNotFoundError(
-            "Pipeline run directory not found."
-        )
+        raise FileNotFoundError("Pipeline run directory not found.")
 
     runs = sorted(
         path for path in RUNS_DIR.iterdir()
@@ -29,71 +24,86 @@ def get_latest_run():
     )
 
     if not runs:
-        raise FileNotFoundError(
-            "No completed monitoring run found."
-        )
+        raise FileNotFoundError("No completed monitoring run found.")
 
     return runs[-1]
 
 
 def build_documents(run_dir):
-    """
-    Convert monitoring results into searchable documents.
-    """
+    """Load an archived run and convert its results into searchable documents."""
 
-    payload = load_json(
-        run_dir / "backend_payload.json"
-    )
+    run_dir = Path(run_dir)
+    payload_path = run_dir / "backend_payload.json"
 
+    if not payload_path.exists():
+        raise FileNotFoundError(
+            f"Monitoring payload not found: {payload_path}"
+        )
+
+    payload = load_json(payload_path)
     documents = []
 
     def add_document(source, title, content):
         documents.append({
             "source": source,
             "title": title,
-            "content": content
+            "content": str(content)
         })
 
-    decision = payload["decision"]
+    decision = payload.get("decision") or {}
+    if not isinstance(decision, dict):
+        decision = {}
+
+    decision_name = decision.get("decision", "Not available")
+    confidence = decision.get("confidence", "Not available")
+    action = decision.get(
+        "recommended_action",
+        decision.get("action", "Not available")
+    )
 
     add_document(
         "backend_payload.json",
         "Model Decision",
         (
-            f"Decision: {decision['decision']}. "
-            f"Confidence: {decision['confidence']}. "
-            f"Recommended action: {decision['action']}."
+            f"Decision: {decision_name}. "
+            f"Confidence: {confidence}. "
+            f"Recommended action: {action}."
         )
     )
 
-    for feature, metrics in payload["feature_metrics"].items():
+    feature_metrics = payload.get("feature_metrics") or {}
 
-        add_document(
-            "api_drift_test.json",
-            f"Drift analysis for {feature}",
-            (
-                f"Feature: {feature}. "
-                f"PSI: {metrics['psi']}. "
-                f"KS p-value: {metrics['ks_pvalue']}. "
-                f"PSI severity: {metrics['severity']}."
+    if isinstance(feature_metrics, dict):
+        for feature, metrics in feature_metrics.items():
+            if not isinstance(metrics, dict):
+                continue
+
+            add_document(
+                "backend_payload.json",
+                f"Drift analysis for {feature}",
+                (
+                    f"Feature: {feature}. "
+                    f"PSI: {metrics.get('psi', 'Not available')}. "
+                    f"KS p-value: {metrics.get('ks_pvalue', 'Not available')}. "
+                    f"Severity: {metrics.get('severity', 'Not available')}."
+                )
             )
-        )
 
-    diagnosis = payload["diagnosis"]
+    diagnosis = payload.get("diagnosis") or {}
+    if not isinstance(diagnosis, dict):
+        diagnosis = {}
+
+    high_priority = diagnosis.get("high_priority_features", [])
+    conflicting = diagnosis.get("conflicting_features", [])
+    confirmed = diagnosis.get("confirmed_features", [])
 
     add_document(
-        "api_model_health_report.json",
+        "backend_payload.json",
         "Feature Diagnosis",
         (
-            "High priority features: "
-            + ", ".join(
-                diagnosis.get("high_priority_features", [])
-            )
-            + ". Conflicting features: "
-            + ", ".join(
-                diagnosis.get("conflicting_features", [])
-            )
-            + "."
+            f"High priority features: {', '.join(map(str, high_priority))}. "
+            f"Confirmed features: {', '.join(map(str, confirmed))}. "
+            f"Conflicting features: {', '.join(map(str, conflicting))}."
         )
     )
 
@@ -101,44 +111,32 @@ def build_documents(run_dir):
 
 
 def retrieve(query, documents, top_k=3):
-
-    query_terms = set(
-        re.findall(r"\w+", query.lower())
-    )
-
+    query_terms = set(re.findall(r"\w+", query.lower()))
     scored = []
 
     for document in documents:
-
         text = (
             document["title"] + " " + document["content"]
         ).lower()
 
         terms = set(re.findall(r"\w+", text))
-
         score = len(query_terms & terms)
 
         if score > 0:
             scored.append((score, document))
 
-    scored.sort(
-        key=lambda item: item[0],
-        reverse=True
-    )
+    scored.sort(key=lambda item: item[0], reverse=True)
 
     return [
-        document
-        for _, document in scored[:top_k]
+        document for _, document in scored[:top_k]
     ]
 
 
 if __name__ == "__main__":
-
     run_dir = get_latest_run()
     documents = build_documents(run_dir)
 
     question = "Why was retraining recommended?"
-
     results = retrieve(question, documents)
 
     print("\nQuestion:", question)
