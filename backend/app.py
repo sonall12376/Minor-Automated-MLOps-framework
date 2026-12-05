@@ -11,6 +11,8 @@ from backend.routes.drift import router as drift_router
 from backend.routes.history import router as history_router
 from backend.routes.simulation import router as simulation_router
 from backend.routes.predictions import router as predictions_router
+from backend.routes.copilot import router as copilot_router
+from backend.routes.incidents import router as incidents_router
 
 
 app = FastAPI(
@@ -81,5 +83,15 @@ app.include_router(
 
 app.include_router(
     predictions_router,
+    prefix=settings.api_prefix
+)
+
+app.include_router(
+    copilot_router,
+    prefix=settings.api_prefix
+)
+
+app.include_router(
+    incidents_router,
     prefix=settings.api_prefix
 )

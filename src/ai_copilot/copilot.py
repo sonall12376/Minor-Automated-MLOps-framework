@@ -1,152 +1,148 @@
 
 from pathlib import Path
 import json
-import re
 
-from report_retriever import (
+from src.ai_copilot.report_retriever import (
     get_latest_run,
+    get_run_by_id,
     build_documents,
     retrieve
 )
 
 
-def load_payload(run_dir):
-    path = run_dir / "backend_payload.json"
+def answer_question(question: str, run_id=None):
+    """Answer an MLOps monitoring question using archived reports."""
 
-    with open(path, encoding="utf-8") as file:
-        return json.load(file)
+    if not question or not question.strip():
+        raise ValueError("Please enter a question.")
 
+    # Find the latest archived pipeline run
+    run_dir = (
+    get_run_by_id(run_id)
+    if run_id
+    else get_latest_run()
+)
 
-def answer_question(question):
+    payload_path = run_dir / "backend_payload.json"
 
-    run_dir = get_latest_run()
-    payload = load_payload(run_dir)
+    if not payload_path.exists():
+        raise FileNotFoundError("Monitoring payload was not found.")
 
-    question_lower = question.lower()
+    # Load the monitoring payload
+    with open(payload_path, "r", encoding="utf-8") as file:
+        payload = json.load(file)
 
-    decision = payload["decision"]
-    diagnosis = payload["diagnosis"]
-    feature_metrics = payload["feature_metrics"]
+    # IMPORTANT: build_documents expects a folder path, not a dictionary
+    documents = build_documents(run_dir)
 
-    sources = []
+    # Retrieve relevant monitoring evidence
+    relevant_documents = retrieve(
+        question,
+        documents,
+        top_k=5
+    )
 
-    if any(word in question_lower for word in [
-        "retrain", "decision", "recommend", "why"
-    ]):
+    decision = payload.get("decision") or {}
+    if not isinstance(decision, dict):
+        decision = {}
 
-        answer = (
-            f"The system's current decision is "
-            f"{decision['decision']}. "
-            f"The recommended action is "
-            f"{decision['action']}. "
-        )
+    model_decision = decision.get(
+        "decision",
+        "Not available"
+    )
 
-        confirmed = decision.get(
-            "confirmed_drift_features", []
-        )
+    confidence = decision.get(
+        "confidence",
+        "Not available"
+    )
 
-        if confirmed:
-            names = [
-                item["feature"]
-                for item in confirmed
-            ]
+    recommended_action = decision.get(
+        "recommended_action",
+        decision.get("action", "Not available")
+    )
 
-            answer += (
-                "The features identified by the "
-                "configured drift checks are: "
-                + ", ".join(names) + "."
-            )
+    feature_metrics = payload.get("feature_metrics") or {}
+    feature_summary = []
 
-        answer += (
-            " This is a drift-based recommendation, "
-            "not proof that model accuracy has decreased."
-        )
-
-        sources = [
-            "backend_payload.json",
-            "api_decision.json"
-        ]
-
-    elif any(word in question_lower for word in [
-        "feature", "temperature", "drift", "psi", "ks"
-    ]):
-
-        details = []
-
+    if isinstance(feature_metrics, dict):
         for feature, metrics in feature_metrics.items():
+            if not isinstance(metrics, dict):
+                continue
 
-            details.append(
-                f"{feature}: PSI={metrics['psi']}, "
-                f"KS p-value={metrics['ks_pvalue']}, "
-                f"status={metrics['severity']}"
+            feature_summary.append(
+                f"{feature}: "
+                f"PSI={metrics.get('psi', 'Not available')}, "
+                f"KS p-value={metrics.get('ks_pvalue', 'Not available')}, "
+                f"Severity={metrics.get('severity', 'Not available')}"
             )
 
-        answer = (
-            "The monitored feature results are: "
-            + "; ".join(details) + ". "
-            + "High-priority features: "
-            + ", ".join(
-                diagnosis.get("high_priority_features", [])
-            )
-            + ". Conflicting features: "
-            + ", ".join(
-                diagnosis.get("conflicting_features", [])
-            )
-            + "."
-        )
+    diagnosis = payload.get("diagnosis") or {}
+    if not isinstance(diagnosis, dict):
+        diagnosis = {}
 
-        sources = [
-            "api_drift_test.json",
-            "api_model_health_report.json"
-        ]
+    confirmed_features = diagnosis.get(
+        "confirmed_drift_features",
+        diagnosis.get("confirmed_features", [])
+    )
+    
+    conflicting_features = diagnosis.get(
+        "conflicting_features",
+        diagnosis.get("manual_review_features", [])
+    )
+    
+    confirmed_features = [
+        item.get("feature", "Unknown")
+        if isinstance(item, dict)
+        else str(item)
+        for item in confirmed_features
+    ]
 
-    else:
+    evidence = "\n".join(
+        f"[{doc['source']}] {doc['title']}: {doc['content']}"
+        for doc in relevant_documents
+    )
 
-        documents = build_documents(run_dir)
-        matches = retrieve(
-            question,
-            documents,
-            top_k=3
-        )
+    if not evidence:
+        evidence = "No directly matching evidence was retrieved."
 
-        if matches:
-            answer = " ".join(
-                item["content"]
-                for item in matches
-            )
+    answer = f"""
+Current MLOps Monitoring Results
 
-            sources = list({
-                item["source"]
-                for item in matches
-            })
+Run ID: {payload.get('run_id', run_dir.name)}
 
-        else:
-            answer = (
-                "I could not find enough information "
-                "in the monitoring reports to answer "
-                "that question reliably."
-            )
+Model Decision: {model_decision}
+
+Confidence: {confidence}
+
+Recommended Action: {recommended_action}
+
+Feature-Level Drift:
+{chr(10).join(feature_summary) if feature_summary else "Feature metrics are unavailable."}
+
+Confirmed Drift Features: {confirmed_features}
+
+Conflicting Features: {conflicting_features}
+
+Relevant Monitoring Evidence:
+{evidence}
+
+Important: Data drift indicates a change in feature distribution.
+It does not by itself prove that model prediction accuracy has decreased.
+""".strip()
 
     return {
         "question": question,
         "answer": answer,
-        "run_id": run_dir.name,
-        "sources": sources
+        "run_id": payload.get("run_id", run_dir.name),
+        "sources": [
+            doc["source"] for doc in relevant_documents
+        ],
+        "mode": "Offline Rule-Based"
     }
 
 
 if __name__ == "__main__":
-
-    questions = [
-        "Why was retraining recommended?",
-        "Which features have drift?",
-        "What is the PSI of average temperature?"
-    ]
-
-    for question in questions:
-
-        result = answer_question(question)
-
-        print("\nQuestion:", result["question"])
-        print("Answer:", result["answer"])
-        print("Sources:", result["sources"])
+    result = answer_question(
+        "What is the current model decision?"
+    )
+    print(result["answer"])

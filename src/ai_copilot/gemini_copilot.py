@@ -1,4 +1,4 @@
-from copilot import answer_question
+from src.ai_copilot.copilot import answer_question
 import time
 from google.genai import errors
 from pathlib import Path
@@ -10,8 +10,9 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from report_retriever import (
+from src.ai_copilot.report_retriever import (
     get_latest_run,
+    get_run_by_id,
     build_documents,
     retrieve
 )
@@ -40,17 +41,7 @@ def ask_gemini(question, run_id=None):
 
     # Use a specific run when provided.
     if run_id:
-        run_dir = (
-            PROJECT_ROOT
-            / "artifacts"
-            / "pipeline_runs"
-            / run_id
-        )
-
-        if not run_dir.is_dir():
-            raise FileNotFoundError(
-                f"Run not found: {run_id}"
-            )
+        run_dir = get_run_by_id(run_id)
     else:
         run_dir = get_latest_run()
 
@@ -180,13 +171,9 @@ def ask_with_fallback(question, run_id=None):
             "Switching to offline fallback."
         )
 
-        if run_id is not None:
-            raise RuntimeError(
-                "Offline fallback does not yet support "
-                "selecting a specific run."
-            ) from error
+        
 
-        result = answer_question(question)
+        result = answer_question(question, run_id=run_id)
         result["mode"] = "Offline Rule-Based"
         result["fallback_reason"] = type(error).__name__
 
