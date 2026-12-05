@@ -36,6 +36,113 @@ st.set_page_config(
 )
 
 
+
+# --------------------------------------------------
+# FINAL DASHBOARD STYLING
+# --------------------------------------------------
+
+st.markdown("""
+<style>
+
+/* Main dashboard spacing */
+.block-container {
+    max-width: 1450px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+}
+
+/* Headings */
+h1 {
+    font-size: 2.3rem !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.8px;
+}
+
+h2 {
+    font-size: 1.7rem !important;
+    font-weight: 700 !important;
+}
+
+h3 {
+    font-size: 1.25rem !important;
+    font-weight: 650 !important;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    min-height: 115px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: #64748b;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* Buttons */
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"] {
+    background: #c2384b;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover {
+    background: #a92d40;
+}
+
+/* Data tables */
+div[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Form containers */
+div[data-testid="stForm"] {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 1.7rem !important;
+    }
+}
+
+/* Dark mode compatibility */
+@media (prefers-color-scheme: dark) {
+    div[data-testid="stMetric"] {
+        background: #1e293b;
+        border-color: #334155;
+    }
+
+    div[data-testid="stMetricLabel"] {
+        color: #cbd5e1;
+    }
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
 # --------------------------------------------------
 # 2. API HELPERS
 # --------------------------------------------------
@@ -99,14 +206,24 @@ def load_latest_payload():
 
 
 # --------------------------------------------------
-@st.dialog("🤖 MLOps AI Copilot", width="large")
+@st.dialog("🤖 MLOps AI Copilot", width="small")
 def open_copilot():
+    if "copilot_messages" not in st.session_state:
+        st.session_state["copilot_messages"] = []
     st.caption(
         "Ask about model decisions, feature drift, "
         "SHAP analysis, incidents and recommended actions."
     )
 
-    chat_area = st.container(height=400)
+    chat_area = st.container(height=200)
+
+    if not st.session_state["copilot_messages"]:
+        with chat_area:
+            st.info(
+            "Hi! I'm your MLOps AI Copilot. "
+            "Ask me about drift, model decisions, "
+            "SHAP analysis or incidents."
+        )
 
     with chat_area:
         for message in st.session_state["copilot_messages"]:
@@ -135,7 +252,7 @@ def open_copilot():
             "Your question",
             placeholder="Ask your MLOps Copilot..."
         )
-        submitted = st.form_submit_button("Send", type="primary")
+        submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
 
     if submitted and question.strip():
         st.session_state["copilot_messages"].append({
