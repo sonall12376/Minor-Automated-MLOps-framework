@@ -38,110 +38,379 @@ st.set_page_config(
 
 
 # --------------------------------------------------
-# FINAL DASHBOARD STYLING
+# PRESENTATION-READY DESIGN SYSTEM
 # --------------------------------------------------
-
 st.markdown("""
-<style>
 
-/* Main dashboard spacing */
-.block-container {
-    max-width: 1450px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+<style>
+/* =========================================
+   MLOPS INTELLIGENCE - FINAL LIGHT THEME
+   ========================================= */
+
+:root {
+    --bg: #F4F8FC;
+    --surface: #FFFFFF;
+    --text: #18354D;
+    --muted: #52677D;
+    --border: #DFE8F1;
+    --primary: #087F8C;
+    --primary-hover: #066975;
 }
 
-/* Headings */
+/* MAIN PAGE */
+html,
+body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(244, 248, 252, 0.97) !important;
+}
+
+.block-container {
+    max-width: 1420px !important;
+    padding: 1.6rem 2.3rem 4rem !important;
+}
+
+/* TYPOGRAPHY */
+h1, h2, h3 {
+    color: var(--text) !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    letter-spacing: -0.025em !important;
+}
+
 h1 {
-    font-size: 2.3rem !important;
+    font-size: clamp(1.9rem, 2.8vw, 2.55rem) !important;
     font-weight: 750 !important;
-    letter-spacing: -0.8px;
 }
 
 h2 {
-    font-size: 1.7rem !important;
-    font-weight: 700 !important;
+    font-size: 1.55rem !important;
+    font-weight: 720 !important;
 }
 
 h3 {
-    font-size: 1.25rem !important;
-    font-weight: 650 !important;
+    font-size: 1.18rem !important;
+    font-weight: 680 !important;
 }
 
-/* Metric cards */
-div[data-testid="stMetric"] {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 18px 20px;
-    min-height: 115px;
+/* Normal text only - don't override button labels */
+[data-testid="stMarkdownContainer"] > p,
+[data-testid="stCaptionContainer"] {
+    color: var(--muted) !important;
 }
 
-div[data-testid="stMetricLabel"] {
-    color: #64748b;
+hr {
+    border-color: var(--border) !important;
+    margin: 1.2rem 0 !important;
 }
 
-div[data-testid="stMetricValue"] {
-    font-size: 1.8rem;
-    font-weight: 700;
+/* METRIC CARDS */
+[data-testid="stMetric"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 16px !important;
+    padding: 1.15rem 1.25rem !important;
+    min-height: 116px !important;
+    box-shadow: 0 5px 20px rgba(35, 72, 105, 0.05) !important;
 }
 
-/* Buttons */
-.stButton > button[kind="primary"],
-.stFormSubmitButton > button[kind="primary"] {
-    background: #c2384b;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
+[data-testid="stMetricLabel"] * {
+    color: #61778C !important;
+    font-weight: 600 !important;
 }
 
-.stButton > button[kind="primary"]:hover,
-.stFormSubmitButton > button[kind="primary"]:hover {
-    background: #a92d40;
+[data-testid="stMetricValue"] * {
+    color: #173C55 !important;
+    font-size: clamp(1.2rem, 1.9vw, 1.85rem) !important;
+    font-weight: 750 !important;
 }
 
-/* Data tables */
-div[data-testid="stDataFrame"] {
-    border-radius: 12px;
+/* FORMS AND TABLES */
+[data-testid="stForm"] {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 15px !important;
+    padding: 1rem !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border) !important;
+    border-radius: 13px !important;
     overflow: hidden;
 }
 
-/* Form containers */
-div[data-testid="stForm"] {
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 20px;
+[data-testid="stExpander"] {
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
 }
 
-/* Responsive layout */
-@media (max-width: 768px) {
+/* PRIMARY BUTTONS - WHITE TEXT */
+.stButton button[kind="primary"],
+.stFormSubmitButton button[kind="primary"],
+[data-testid="stFormSubmitButton"] button[kind="primary"] {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid var(--primary) !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+    box-shadow: 0 4px 14px rgba(8, 127, 140, 0.15) !important;
+}
+
+.stButton button[kind="primary"] *,
+.stFormSubmitButton button[kind="primary"] *,
+[data-testid="stFormSubmitButton"] button[kind="primary"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+.stButton button[kind="primary"]:hover,
+.stFormSubmitButton button[kind="primary"]:hover {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+/* SECONDARY BUTTONS */
+.stButton button[kind="secondary"],
+.stFormSubmitButton button[kind="secondary"] {
+    background: #E5F3F5 !important;
+    color: #075D68 !important;
+    border: 1px solid #B7DDE2 !important;
+    border-radius: 10px !important;
+    font-weight: 650 !important;
+}
+
+.stButton button[kind="secondary"] *,
+.stFormSubmitButton button[kind="secondary"] * {
+    color: #075D68 !important;
+    -webkit-text-fill-color: #075D68 !important;
+}
+
+.stButton button[kind="secondary"]:hover,
+.stFormSubmitButton button[kind="secondary"]:hover {
+    background: #D2EBEE !important;
+}
+
+/* DISABLED BUTTONS */
+button:disabled {
+    opacity: 0.7 !important;
+    cursor: not-allowed !important;
+}
+
+/* NAVIGATION */
+[data-testid="stSegmentedControl"] {
+    background: #EAF2F8 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 13px !important;
+    padding: 5px !important;
+    max-width: 100%;
+}
+
+[data-testid="stSegmentedControl"] button {
+    background: transparent !important;
+    color: #456179 !important;
+    border-radius: 9px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSegmentedControl"] button * {
+    color: inherit !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+[data-testid="stSegmentedControl"] button[aria-checked="true"],
+[data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+    background: #FFFFFF !important;
+    color: var(--primary) !important;
+    box-shadow: 0 2px 7px rgba(27, 73, 96, 0.1) !important;
+}
+
+/* ALERTS AND WARNINGS */
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #334155 !important;
+    -webkit-text-fill-color: #334155 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) {
+    background: #FFF7E6 !important;
+    border: 1px solid #F3D28B !important;
+}
+
+/* INPUT FIELDS */
+[data-testid="stTextInput"] input,
+[data-testid="stNumberInput"] input {
+    background: #FFFFFF !important;
+    color: #20334B !important;
+    border: 1px solid #CBD9E6 !important;
+    border-radius: 9px !important;
+}
+
+input::placeholder {
+    color: #74879B !important;
+    opacity: 1 !important;
+}
+
+/* =========================================
+   FLOATING AI CHAT LAUNCHER
+   ========================================= */
+
+.st-key-open_copilot_button {
+    position: fixed !important;
+    right: 25px !important;
+    bottom: 25px !important;
+    z-index: 999 !important;
+    width: auto !important;
+}
+
+.st-key-open_copilot_button button {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 16px !important;
+    padding: 0.8rem 1rem !important;
+    min-height: 54px !important;
+    width: auto !important;
+    box-shadow: 0 8px 24px rgba(8, 127, 140, 0.25) !important;
+}
+
+.st-key-open_copilot_button button *,
+.st-key-open_copilot_button button svg {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    stroke: currentColor;
+}
+
+.st-key-open_copilot_button button:hover {
+    background: var(--primary-hover) !important;
+}
+
+/* =========================================
+   RIGHT-SIDE COPILOT PANEL
+   ========================================= */
+
+[data-testid="stDialog"] {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+}
+
+[data-testid="stDialog"] [role="dialog"] {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+
+    width: min(470px, 100vw) !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border-radius: 18px 0 0 18px !important;
+    background: #FFFFFF !important;
+    color: var(--text) !important;
+
+    border: none !important;
+    box-shadow: -12px 0 32px rgba(25, 55, 85, 0.16) !important;
+
+    overflow-y: auto !important;
+}
+
+[data-testid="stDialog"] [role="dialog"] > div {
+    background: #FFFFFF !important;
+    max-width: 100% !important;
+}
+
+[data-testid="stDialog"] [role="dialog"] h1,
+[data-testid="stDialog"] [role="dialog"] h2,
+[data-testid="stDialog"] [role="dialog"] h3 {
+    color: var(--text) !important;
+}
+
+[data-testid="stDialog"] [role="dialog"] p,
+[data-testid="stDialog"] [role="dialog"] label {
+    color: var(--muted) !important;
+}
+
+[data-testid="stDialog"] [data-testid="stForm"] {
+    background: #F8FBFE !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* COPILOT SEND BUTTON */
+[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:not(:disabled) {
+    background: var(--primary) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: none !important;
+}
+
+[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:not(:disabled) * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+[data-testid="stDialog"] [data-testid="stFormSubmitButton"] button:disabled {
+    background: #CBDDE3 !important;
+    color: #52677D !important;
+    -webkit-text-fill-color: #52677D !important;
+}
+
+/* CHAT MESSAGES */
+[data-testid="stChatMessage"] {
+    border-radius: 12px !important;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 760px) {
     .block-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
+        padding: 1rem 0.85rem 4rem !important;
     }
 
-    h1 {
-        font-size: 1.7rem !important;
-    }
-}
-
-/* Dark mode compatibility */
-@media (prefers-color-scheme: dark) {
-    div[data-testid="stMetric"] {
-        background: #1e293b;
-        border-color: #334155;
+    .st-key-open_copilot_button {
+        right: 14px !important;
+        bottom: 16px !important;
     }
 
-    div[data-testid="stMetricLabel"] {
-        color: #cbd5e1;
+    [data-testid="stDialog"] [role="dialog"] {
+        width: 100vw !important;
+        border-radius: 0 !important;
     }
 }
+/* Simulator submit button — readable regardless of primary theme */
+[data-testid="stFormSubmitButton"] button {
+    background-color: #E0F2F1 !important;
+    border: 2px solid #087F8C !important;
+    border-radius: 10px !important;
+    color: #064E56 !important;
+    -webkit-text-fill-color: #064E56 !important;
+    font-weight: 700 !important;
+}
 
+[data-testid="stFormSubmitButton"] button *,
+[data-testid="stFormSubmitButton"] button p {
+    color: #064E56 !important;
+    -webkit-text-fill-color: #064E56 !important;
+}
 </style>
-""", unsafe_allow_html=True)
 
+""", unsafe_allow_html=True)
 
 # --------------------------------------------------
 # 2. API HELPERS
@@ -206,7 +475,7 @@ def load_latest_payload():
 
 
 # --------------------------------------------------
-@st.dialog("🤖 MLOps AI Copilot", width="small")
+@st.dialog("✨ MLOps AI Copilot", width="small")
 def open_copilot():
     if "copilot_messages" not in st.session_state:
         st.session_state["copilot_messages"] = []
@@ -215,16 +484,11 @@ def open_copilot():
         "SHAP analysis, incidents and recommended actions."
     )
 
-    chat_area = st.container(height=200)
 
     if not st.session_state["copilot_messages"]:
-        with chat_area:
-            st.info(
-            "Hi! I'm your MLOps AI Copilot. "
-            "Ask me about drift, model decisions, "
-            "SHAP analysis or incidents."
-        )
+        st.info("Hi! I'm your MLOps AI Copilot. Ask me about drift, model decisions, SHAP analysis or incidents.")
 
+    chat_area = st.container(height=180) if st.session_state["copilot_messages"] else st.container()
     with chat_area:
         for message in st.session_state["copilot_messages"]:
             with st.chat_message(message["role"]):
@@ -249,10 +513,11 @@ def open_copilot():
 
     with st.form("copilot_dialog_form", clear_on_submit=True):
         question = st.text_input(
-            "Your question",
-            placeholder="Ask your MLOps Copilot..."
-        )
-        submitted = st.form_submit_button("Send", type="primary", use_container_width=True)
+    "Your question",
+    placeholder="💬 Type your question here...",
+    label_visibility="collapsed"
+)
+        submitted = st.form_submit_button("Send message", type="primary", use_container_width=True, disabled=not question.strip())
 
     if submitted and question.strip():
         st.session_state["copilot_messages"].append({
@@ -266,7 +531,7 @@ def open_copilot():
                     f"{API_URL}/ai-assistant/chat",
                     json={
                         "question": question,
-                        "run_id": run_id
+                        "run_id": st.session_state.get("active_monitoring_run_id")
                     },
                     timeout=240
                 )
@@ -299,13 +564,9 @@ def open_copilot():
 # 3. DASHBOARD HEADER
 # --------------------------------------------------
 
-st.title("🌦️ Automated MLOps Monitoring Dashboard")
-
-st.caption(
-    "Weather prediction model monitoring, "
-    "data drift detection and incident analysis."
-)
-
+st.markdown("<div style='font-size:.76rem;letter-spacing:.16em;color:#168f98;font-weight:800;margin-bottom:.5rem'>● MODEL OPERATIONS / INTELLIGENCE</div>", unsafe_allow_html=True)
+st.title("🌦️ MLOps Intelligence Center")
+st.caption("Open-Meteo weather prediction  •  XGBoost  •  Drift monitoring  •  AI incident analysis")
 st.divider()
 
 # ------------------------------------------
@@ -328,21 +589,6 @@ selected_page = st.segmented_control(
 )
 
 # ------------------------------------------
-# AI COPILOT LAUNCHER
-# ------------------------------------------
-
-nav_space, chatbot_column = st.columns([12, 1])
-
-with chatbot_column:
-    if st.button(
-        "🤖",
-        key="open_copilot_button",
-        help="Ask MLOps AI Copilot",
-        type="primary"
-    ):
-        open_copilot()
-
-# ------------------------------------------
 # SHARED PIPELINE DATA
 # Available to all dashboard sections
 # ------------------------------------------
@@ -354,6 +600,7 @@ if payload is None:
     st.stop()
 
 run_id = payload.get("run_id", "Not available")
+st.session_state["active_monitoring_run_id"] = run_id
 generated_at = payload.get("generated_at", "Not available")
 
 model = payload.get("model", {})
@@ -363,7 +610,36 @@ decision = payload.get("decision", {})
 diagnosis = payload.get("diagnosis", {})
 
 feature_metrics = payload.get("feature_metrics", {})
+
+# ------------------------------------------
+# AI COPILOT LAUNCHER
+# ------------------------------------------
+
+nav_space, chatbot_column = st.columns([12, 1])
+
+with chatbot_column:
+    if st.button(
+    "AI Chat",
+    icon=":material/smart_toy:",
+    key="open_copilot_button",
+    help="Open MLOps AI Copilot",
+    type="primary"
+):
+        open_copilot()
+
+
 # --------------------------------------------------
+
+if selected_page == "Overview":
+    st.markdown("### Live operations snapshot")
+    summary_metrics = payload.get("feature_metrics") or {}
+    psi_scores = [v.get("psi", 0) for v in summary_metrics.values() if isinstance(v, dict) and isinstance(v.get("psi"), (int, float))]
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Model", model.get("name", "XGBoost"))
+    k2.metric("Monitored features", len(summary_metrics))
+    k3.metric("Peak PSI", f"{max(psi_scores, default=0):.4f}")
+    k4.metric("Recommendation", str(decision.get("decision", "N/A")).upper())
+    st.caption(f"Latest archived monitoring run: {run_id}")
 
 if selected_page == "Overview":
     # 4. SYSTEM STATUS
@@ -616,6 +892,17 @@ if selected_page == "Drift Analysis":
     # --------------------------------------------------
 
 if selected_page == "Drift Analysis":
+    st.markdown("### Feature PSI comparison")
+    psi_chart = pd.DataFrame([
+        {"Feature": name, "PSI": float(value["psi"])}
+        for name, value in (payload.get("feature_metrics") or {}).items()
+        if isinstance(value, dict) and isinstance(value.get("psi"), (int, float))
+    ])
+    if not psi_chart.empty:
+        st.bar_chart(psi_chart.set_index("Feature"), color="#43d7cb", horizontal=True)
+        st.caption("PSI measures distribution shift; it does not establish accuracy degradation.")
+
+if selected_page == "Drift Analysis":
     # 8. MODEL DECISION
     # --------------------------------------------------
 
@@ -826,8 +1113,9 @@ if selected_page == "Drift Simulator":
 
         run_simulation = st.form_submit_button(
             "Run Drift Simulation",
-            type="primary"
-        )
+            type="secondary",
+            use_container_width=False
+)
 
 
     if run_simulation:
@@ -1062,20 +1350,20 @@ if "copilot_messages" not in st.session_state:
 # --------------------------------------------------
 
 st.divider()
-st.header("System Information")
+with st.expander("System information & methodology", expanded=False):
 
-st.write("**Backend:** FastAPI")
+    st.write("**Backend:** FastAPI")
 
-st.write("**Database:** Supabase PostgreSQL")
+    st.write("**Database:** Supabase PostgreSQL")
 
-st.write("**Frontend:** Streamlit")
+    st.write("**Frontend:** Streamlit")
 
-st.write("**Model:** XGBoost")
+    st.write("**Model:** XGBoost")
 
-st.write("**Monitoring:** PSI, KS Test and Evidently")
+    st.write("**Monitoring:** PSI, KS Test and Evidently")
 
-st.caption(
-    "Data drift indicates a change in input data "
-    "distribution. It does not by itself prove "
-    "a decrease in model accuracy."
-)
+    st.caption(
+        "Data drift indicates a change in input data "
+        "distribution. It does not by itself prove "
+        "a decrease in model accuracy."
+    )
