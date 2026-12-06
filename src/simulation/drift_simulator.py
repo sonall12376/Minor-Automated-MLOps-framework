@@ -26,7 +26,7 @@ DATA_PATH = (
     PROJECT_ROOT
     / "data"
     / "processed"
-    / "weather_preprocessed.csv"
+    / "weather_simulator_reference.csv"
 )
 
 OUTPUT_DIR = (
