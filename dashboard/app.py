@@ -517,7 +517,11 @@ def open_copilot():
     placeholder="💬 Type your question here...",
     label_visibility="collapsed"
 )
-        submitted = st.form_submit_button("Send message", type="primary", use_container_width=True, disabled=not question.strip())
+        submitted = st.form_submit_button(
+    "Send message",
+    type="primary",
+    use_container_width=True
+)
 
     if submitted and question.strip():
         st.session_state["copilot_messages"].append({
