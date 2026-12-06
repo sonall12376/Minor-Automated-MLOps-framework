@@ -1,0 +1,879 @@
+{
+    "schema_version": "1.0",
+    "run_id": "20261202_130310_a11671d0",
+    "generated_at": "2026-12-02T13:03:10.914615+00:00",
+    "data_source": "Open-Meteo",
+    "model": {
+        "name": "XGBoost",
+        "data_source": "Open-Meteo Historical Archive",
+        "training_period": "2015-2023",
+        "validation_period": "2024",
+        "test_period": "2025",
+        "validation_metrics": {
+            "accuracy": 0.8694,
+            "precision": 0.8199,
+            "recall": 0.8059,
+            "f1_score": 0.8128,
+            "roc_auc": 0.9365,
+            "confusion_matrix": [
+                [
+                    2144,
+                    228
+                ],
+                [
+                    250,
+                    1038
+                ]
+            ]
+        },
+        "test_metrics": {
+            "accuracy": 0.8665,
+            "precision": 0.8277,
+            "recall": 0.8068,
+            "f1_score": 0.8172,
+            "roc_auc": 0.9379,
+            "confusion_matrix": [
+                [
+                    2068,
+                    226
+                ],
+                [
+                    260,
+                    1086
+                ]
+            ]
+        }
+    },
+    "batch": {
+        "reference_records": 770,
+        "production_records": 70,
+        "stations": 10
+    },
+    "monitoring": {
+        "reference_source": "Historical Archive API",
+        "current_source": "Forecast API",
+        "reference_records": 770,
+        "current_records": 70,
+        "stations": 10,
+        "features_monitored": [
+            "avg_temp",
+            "min_temp",
+            "max_temp",
+            "rainfall",
+            "air_pressure",
+            "wind_speed"
+        ],
+        "feature_metrics": {
+            "avg_temp": {
+                "psi": 0.3562,
+                "ks_statistic": 0.1558,
+                "ks_pvalue": 0.0808495,
+                "severity": "High Drift",
+                "ks_significant": false,
+                "reference_records": 770,
+                "current_records": 70
+            },
+            "min_temp": {
+                "psi": 0.8803,
+                "ks_statistic": 0.1935,
+                "ks_pvalue": 0.01439774,
+                "severity": "High Drift",
+                "ks_significant": true,
+                "reference_records": 770,
+                "current_records": 70
+            },
+            "max_temp": {
+                "psi": 0.3844,
+                "ks_statistic": 0.1052,
+                "ks_pvalue": 0.45151779,
+                "severity": "High Drift",
+                "ks_significant": false,
+                "reference_records": 770,
+                "current_records": 70
+            },
+            "rainfall": {
+                "psi": 0.0069,
+                "ks_statistic": 0.0519,
+                "ks_pvalue": 0.99235277,
+                "severity": "No Drift",
+                "ks_significant": false,
+                "reference_records": 770,
+                "current_records": 70
+            },
+            "air_pressure": {
+                "psi": 2.3732,
+                "ks_statistic": 0.6519,
+                "ks_pvalue": 0.0,
+                "severity": "High Drift",
+                "ks_significant": true,
+                "reference_records": 770,
+                "current_records": 70
+            },
+            "wind_speed": {
+                "psi": 0.6359,
+                "ks_statistic": 0.3468,
+                "ks_pvalue": 2.3e-07,
+                "severity": "High Drift",
+                "ks_significant": true,
+                "reference_records": 770,
+                "current_records": 70
+            }
+        }
+    },
+    "decision": {
+        "decision": "Retrain",
+        "action": "Evaluate Model for Retraining",
+        "confidence": "Rule-Based"
+    },
+    "diagnosis": {
+        "high_priority_features": [
+            "min_temp",
+            "air_pressure"
+        ],
+        "investigate_features": [
+            "wind_speed"
+        ],
+        "manual_review_features": [
+            "avg_temp",
+            "max_temp"
+        ],
+        "confirmed_drift_features": [
+            {
+                "feature": "min_temp",
+                "severity": "High Drift"
+            },
+            {
+                "feature": "air_pressure",
+                "severity": "High Drift"
+            },
+            {
+                "feature": "wind_speed",
+                "severity": "High Drift"
+            }
+        ],
+        "shap_source": "Open-Meteo Historical Archive",
+        "shap_sample_records": 500,
+        "top_shap_features": [
+            {
+                "feature": "numeric__rainfall",
+                "mean_abs_shap": 1.395830512046814
+            },
+            {
+                "feature": "numeric__air_pressure",
+                "mean_abs_shap": 0.49497756361961365
+            },
+            {
+                "feature": "numeric__min_temp",
+                "mean_abs_shap": 0.3711477518081665
+            },
+            {
+                "feature": "numeric__max_temp",
+                "mean_abs_shap": 0.3492252230644226
+            },
+            {
+                "feature": "numeric__day_of_year",
+                "mean_abs_shap": 0.3255062401294708
+            },
+            {
+                "feature": "numeric__longitude",
+                "mean_abs_shap": 0.16121047735214233
+            },
+            {
+                "feature": "numeric__wind_speed",
+                "mean_abs_shap": 0.13322454690933228
+            },
+            {
+                "feature": "numeric__avg_temp",
+                "mean_abs_shap": 0.10870516300201416
+            },
+            {
+                "feature": "numeric__latitude",
+                "mean_abs_shap": 0.10262229293584824
+            },
+            {
+                "feature": "numeric__month_num",
+                "mean_abs_shap": 0.06601257622241974
+            },
+            {
+                "feature": "numeric__elevation",
+                "mean_abs_shap": 0.05962356552481651
+            },
+            {
+                "feature": "categorical__station_name_Bombay / Santacruz",
+                "mean_abs_shap": 0.01634993590414524
+            },
+            {
+                "feature": "categorical__station_name_Agartala",
+                "mean_abs_shap": 0.011206106282770634
+            },
+            {
+                "feature": "categorical__station_name_Jaipur / Sanganer",
+                "mean_abs_shap": 0.007137279026210308
+            },
+            {
+                "feature": "categorical__station_name_Hyderabad Airport",
+                "mean_abs_shap": 0.004990082699805498
+            },
+            {
+                "feature": "categorical__station_name_New Delhi / Safdarjung",
+                "mean_abs_shap": 0.003563263453543186
+            },
+            {
+                "feature": "categorical__station_name_Calcutta / Alipore",
+                "mean_abs_shap": 0.0034484746865928173
+            },
+            {
+                "feature": "categorical__station_name_Poona",
+                "mean_abs_shap": 0.003325202502310276
+            },
+            {
+                "feature": "categorical__station_name_Bangalore",
+                "mean_abs_shap": 0.0026232406962662935
+            },
+            {
+                "feature": "categorical__station_name_Lucknow",
+                "mean_abs_shap": 0.002615811536088586
+            }
+        ]
+    },
+    "feature_evidence": [
+        {
+            "feature": "avg_temp",
+            "psi": 0.3562,
+            "psi_severity": "High Drift",
+            "ks_pvalue": 0.0808495,
+            "ks_significant": false,
+            "evidently_drift": false,
+            "confirmed_drift": false,
+            "conflicting_evidence": true,
+            "mean_abs_shap": 0.10870516300201416,
+            "priority": "Manual Review"
+        },
+        {
+            "feature": "min_temp",
+            "psi": 0.8803,
+            "psi_severity": "High Drift",
+            "ks_pvalue": 0.01439774,
+            "ks_significant": true,
+            "evidently_drift": true,
+            "confirmed_drift": true,
+            "conflicting_evidence": false,
+            "mean_abs_shap": 0.3711477518081665,
+            "priority": "High"
+        },
+        {
+            "feature": "max_temp",
+            "psi": 0.3844,
+            "psi_severity": "High Drift",
+            "ks_pvalue": 0.45151779,
+            "ks_significant": false,
+            "evidently_drift": false,
+            "confirmed_drift": false,
+            "conflicting_evidence": true,
+            "mean_abs_shap": 0.3492252230644226,
+            "priority": "Manual Review"
+        },
+        {
+            "feature": "rainfall",
+            "psi": 0.0069,
+            "psi_severity": "No Drift",
+            "ks_pvalue": 0.99235277,
+            "ks_significant": false,
+            "evidently_drift": false,
+            "confirmed_drift": false,
+            "conflicting_evidence": false,
+            "mean_abs_shap": 1.395830512046814,
+            "priority": "No Drift"
+        },
+        {
+            "feature": "air_pressure",
+            "psi": 2.3732,
+            "psi_severity": "High Drift",
+            "ks_pvalue": 0.0,
+            "ks_significant": true,
+            "evidently_drift": true,
+            "confirmed_drift": true,
+            "conflicting_evidence": false,
+            "mean_abs_shap": 0.49497756361961365,
+            "priority": "High"
+        },
+        {
+            "feature": "wind_speed",
+            "psi": 0.6359,
+            "psi_severity": "High Drift",
+            "ks_pvalue": 2.3e-07,
+            "ks_significant": true,
+            "evidently_drift": true,
+            "confirmed_drift": true,
+            "conflicting_evidence": false,
+            "mean_abs_shap": 0.13322454690933228,
+            "priority": "Investigate"
+        }
+    ],
+    "feature_metrics": {
+        "avg_temp": {
+            "psi": 0.3562,
+            "ks_statistic": 0.1558,
+            "ks_pvalue": 0.0808495,
+            "severity": "High Drift",
+            "ks_significant": false,
+            "reference_records": 770,
+            "current_records": 70
+        },
+        "min_temp": {
+            "psi": 0.8803,
+            "ks_statistic": 0.1935,
+            "ks_pvalue": 0.01439774,
+            "severity": "High Drift",
+            "ks_significant": true,
+            "reference_records": 770,
+            "current_records": 70
+        },
+        "max_temp": {
+            "psi": 0.3844,
+            "ks_statistic": 0.1052,
+            "ks_pvalue": 0.45151779,
+            "severity": "High Drift",
+            "ks_significant": false,
+            "reference_records": 770,
+            "current_records": 70
+        },
+        "rainfall": {
+            "psi": 0.0069,
+            "ks_statistic": 0.0519,
+            "ks_pvalue": 0.99235277,
+            "severity": "No Drift",
+            "ks_significant": false,
+            "reference_records": 770,
+            "current_records": 70
+        },
+        "air_pressure": {
+            "psi": 2.3732,
+            "ks_statistic": 0.6519,
+            "ks_pvalue": 0.0,
+            "severity": "High Drift",
+            "ks_significant": true,
+            "reference_records": 770,
+            "current_records": 70
+        },
+        "wind_speed": {
+            "psi": 0.6359,
+            "ks_statistic": 0.3468,
+            "ks_pvalue": 2.3e-07,
+            "severity": "High Drift",
+            "ks_significant": true,
+            "reference_records": 770,
+            "current_records": 70
+        }
+    },
+    "predictions": {
+        "total_predictions": 70,
+        "predicted_rainy_cases": 1,
+        "records": [
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.020099999383091927
+            },
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.02410000003874302
+            },
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.019899999722838402
+            },
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.013799999840557575
+            },
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.020800000056624413
+            },
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.014600000344216824
+            },
+            {
+                "station_name": "Agartala",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.021700000390410423
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.4916999936103821
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.17319999635219574
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.14090000092983246
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.07199999690055847
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.04960000142455101
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.03929999843239784
+            },
+            {
+                "station_name": "Bangalore",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.03790000081062317
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.023399999365210533
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.039000000804662704
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.016499999910593033
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.010999999940395355
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.0649000033736229
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.08749999850988388
+            },
+            {
+                "station_name": "Bombay / Santacruz",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.0737999975681305
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.031099999323487282
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.035999998450279236
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.021900000050663948
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.01940000057220459
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.03420000150799751
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.054499998688697815
+            },
+            {
+                "station_name": "Calcutta / Alipore",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.037300001829862595
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.20890000462532043
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.149399995803833
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.27160000801086426
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.03460000082850456
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.016200000420212746
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.025699999183416367
+            },
+            {
+                "station_name": "Hyderabad Airport",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.027799999341368675
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.01549999974668026
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.0203000009059906
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.01850000023841858
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.013299999758601189
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.012600000016391277
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.014600000344216824
+            },
+            {
+                "station_name": "Jaipur / Sanganer",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.013700000010430813
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.019700000062584877
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.023600000888109207
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.023399999365210533
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.02070000022649765
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.023800000548362732
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.01860000006854534
+            },
+            {
+                "station_name": "Lucknow",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.017899999395012856
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 1,
+                "rain_probability": 0.7032999992370605
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.304500013589859
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.49639999866485596
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.27900001406669617
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.11720000207424164
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.24619999527931213
+            },
+            {
+                "station_name": "Madras",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.41909998655319214
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.027000000700354576
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.03319999948143959
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.03139999881386757
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.02459999918937683
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.020999999716877937
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.022299999371170998
+            },
+            {
+                "station_name": "New Delhi / Safdarjung",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.02419999986886978
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-11-25",
+                "target_date": "2026-11-26",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.0272000003606081
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-11-26",
+                "target_date": "2026-11-27",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.04960000142455101
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-11-27",
+                "target_date": "2026-11-28",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.035999998450279236
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-11-28",
+                "target_date": "2026-11-29",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.029200000688433647
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-11-29",
+                "target_date": "2026-11-30",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.027499999850988388
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-11-30",
+                "target_date": "2026-12-01",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.01769999973475933
+            },
+            {
+                "station_name": "Poona",
+                "observation_date": "2026-12-01",
+                "target_date": "2026-12-02",
+                "predicted_rain_tomorrow": 0,
+                "rain_probability": 0.011900000274181366
+            }
+        ]
+    },
+    "report_paths": {
+        "health_report": "C:\\Users\\hp\\Desktop\\Projects\\Minor\\experiments\\open_meteo_training\\pipeline_runs\\20261202_130310_a11671d0\\experimental_model_health.json",
+        "evidently_html": "C:\\Users\\hp\\Desktop\\Projects\\Minor\\experiments\\open_meteo_training\\pipeline_runs\\20261202_130310_a11671d0\\experimental_evidently.html"
+    },
+    "limitations": [
+        "Archive and Forecast APIs may use different underlying weather products.",
+        "PSI and KS are exploratory monitoring indicators.",
+        "Detected drift does not establish model accuracy degradation.",
+        "Historical observations are matched by calendar day and station.",
+        "Evidently and KS use the same statistical test.",
+        "Detected data drift does not prove model degradation.",
+        "SHAP importance is based on historical validation data.",
+        "Retrain means evaluate for retraining, not automatic retraining."
+    ]
+}

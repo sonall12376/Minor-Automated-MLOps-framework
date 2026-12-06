@@ -1,0 +1,60 @@
+{
+    "model": "XGBoost",
+    "model_artifact": "C:\\Users\\hp\\Desktop\\Projects\\Minor\\experiments\\open_meteo_training\\models\\selected_model.joblib",
+    "data_source": "Open-Meteo Historical Archive",
+    "training_period": "2015-2023",
+    "validation_period": "2024",
+    "test_period": "2025",
+    "training_records": 32870,
+    "validation_records": 3660,
+    "test_records": 3640,
+    "features": [
+        "avg_temp",
+        "min_temp",
+        "max_temp",
+        "rainfall",
+        "wind_speed",
+        "air_pressure",
+        "latitude",
+        "longitude",
+        "elevation",
+        "month_num",
+        "day_of_year",
+        "station_name"
+    ],
+    "validation_metrics": {
+        "accuracy": 0.8694,
+        "precision": 0.8199,
+        "recall": 0.8059,
+        "f1_score": 0.8128,
+        "roc_auc": 0.9365,
+        "confusion_matrix": [
+            [
+                2144,
+                228
+            ],
+            [
+                250,
+                1038
+            ]
+        ]
+    },
+    "test_metrics": {
+        "accuracy": 0.8665,
+        "precision": 0.8277,
+        "recall": 0.8068,
+        "f1_score": 0.8172,
+        "roc_auc": 0.9379,
+        "confusion_matrix": [
+            [
+                2068,
+                226
+            ],
+            [
+                260,
+                1086
+            ]
+        ]
+    },
+    "evaluated_at": "2026-12-02T11:40:59.878640+00:00"
+}

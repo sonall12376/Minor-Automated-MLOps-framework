@@ -1,0 +1,89 @@
+{
+    "model": "XGBoost",
+    "source": "Open-Meteo Historical Archive",
+    "analysis_split": "validation",
+    "sample_records": 500,
+    "generated_at": "2026-12-02T11:18:52.037768+00:00",
+    "top_features": [
+        {
+            "feature": "numeric__rainfall",
+            "mean_abs_shap": 1.395830512046814
+        },
+        {
+            "feature": "numeric__air_pressure",
+            "mean_abs_shap": 0.49497756361961365
+        },
+        {
+            "feature": "numeric__min_temp",
+            "mean_abs_shap": 0.3711477518081665
+        },
+        {
+            "feature": "numeric__max_temp",
+            "mean_abs_shap": 0.3492252230644226
+        },
+        {
+            "feature": "numeric__day_of_year",
+            "mean_abs_shap": 0.3255062401294708
+        },
+        {
+            "feature": "numeric__longitude",
+            "mean_abs_shap": 0.16121047735214233
+        },
+        {
+            "feature": "numeric__wind_speed",
+            "mean_abs_shap": 0.13322454690933228
+        },
+        {
+            "feature": "numeric__avg_temp",
+            "mean_abs_shap": 0.10870516300201416
+        },
+        {
+            "feature": "numeric__latitude",
+            "mean_abs_shap": 0.10262229293584824
+        },
+        {
+            "feature": "numeric__month_num",
+            "mean_abs_shap": 0.06601257622241974
+        },
+        {
+            "feature": "numeric__elevation",
+            "mean_abs_shap": 0.05962356552481651
+        },
+        {
+            "feature": "categorical__station_name_Bombay / Santacruz",
+            "mean_abs_shap": 0.01634993590414524
+        },
+        {
+            "feature": "categorical__station_name_Agartala",
+            "mean_abs_shap": 0.011206106282770634
+        },
+        {
+            "feature": "categorical__station_name_Jaipur / Sanganer",
+            "mean_abs_shap": 0.007137279026210308
+        },
+        {
+            "feature": "categorical__station_name_Hyderabad Airport",
+            "mean_abs_shap": 0.004990082699805498
+        },
+        {
+            "feature": "categorical__station_name_New Delhi / Safdarjung",
+            "mean_abs_shap": 0.003563263453543186
+        },
+        {
+            "feature": "categorical__station_name_Calcutta / Alipore",
+            "mean_abs_shap": 0.0034484746865928173
+        },
+        {
+            "feature": "categorical__station_name_Poona",
+            "mean_abs_shap": 0.003325202502310276
+        },
+        {
+            "feature": "categorical__station_name_Bangalore",
+            "mean_abs_shap": 0.0026232406962662935
+        },
+        {
+            "feature": "categorical__station_name_Lucknow",
+            "mean_abs_shap": 0.002615811536088586
+        }
+    ]
+}

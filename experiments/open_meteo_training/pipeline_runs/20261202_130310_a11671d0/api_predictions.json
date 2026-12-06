@@ -1,0 +1,501 @@
+{
+    "model": "XGBoost",
+    "data_source": "Open-Meteo",
+    "api_batch": "open_meteo_multi_20261202_130248.csv",
+    "generated_at": "2026-12-02T13:02:54.153392+00:00",
+    "total_predictions": 70,
+    "predicted_rainy_cases": 1,
+    "prediction_definition": "Probability that next calendar day's total precipitation is >= 1 mm, conditional on the observation-day features.",
+    "predictions": [
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.020099999383091927
+        },
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.02410000003874302
+        },
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.019899999722838402
+        },
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.013799999840557575
+        },
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.020800000056624413
+        },
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.014600000344216824
+        },
+        {
+            "station_name": "Agartala",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.021700000390410423
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.4916999936103821
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.17319999635219574
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.14090000092983246
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.07199999690055847
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.04960000142455101
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.03929999843239784
+        },
+        {
+            "station_name": "Bangalore",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.03790000081062317
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.023399999365210533
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.039000000804662704
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.016499999910593033
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.010999999940395355
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.0649000033736229
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.08749999850988388
+        },
+        {
+            "station_name": "Bombay / Santacruz",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.0737999975681305
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.031099999323487282
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.035999998450279236
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.021900000050663948
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.01940000057220459
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.03420000150799751
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.054499998688697815
+        },
+        {
+            "station_name": "Calcutta / Alipore",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.037300001829862595
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.20890000462532043
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.149399995803833
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.27160000801086426
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.03460000082850456
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.016200000420212746
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.025699999183416367
+        },
+        {
+            "station_name": "Hyderabad Airport",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.027799999341368675
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.01549999974668026
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.0203000009059906
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.01850000023841858
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.013299999758601189
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.012600000016391277
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.014600000344216824
+        },
+        {
+            "station_name": "Jaipur / Sanganer",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.013700000010430813
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.019700000062584877
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.023600000888109207
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.023399999365210533
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.02070000022649765
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.023800000548362732
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.01860000006854534
+        },
+        {
+            "station_name": "Lucknow",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.017899999395012856
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 1,
+            "rain_probability": 0.7032999992370605
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.304500013589859
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.49639999866485596
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.27900001406669617
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.11720000207424164
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.24619999527931213
+        },
+        {
+            "station_name": "Madras",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.41909998655319214
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.027000000700354576
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.03319999948143959
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.03139999881386757
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.02459999918937683
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.020999999716877937
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.022299999371170998
+        },
+        {
+            "station_name": "New Delhi / Safdarjung",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.02419999986886978
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-11-25",
+            "target_date": "2026-11-26",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.0272000003606081
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-11-26",
+            "target_date": "2026-11-27",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.04960000142455101
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-11-27",
+            "target_date": "2026-11-28",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.035999998450279236
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-11-28",
+            "target_date": "2026-11-29",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.029200000688433647
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-11-29",
+            "target_date": "2026-11-30",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.027499999850988388
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-11-30",
+            "target_date": "2026-12-01",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.01769999973475933
+        },
+        {
+            "station_name": "Poona",
+            "observation_date": "2026-12-01",
+            "target_date": "2026-12-02",
+            "predicted_rain_tomorrow": 0,
+            "rain_probability": 0.011900000274181366
+        }
+    ]
+}

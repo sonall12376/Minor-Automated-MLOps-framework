@@ -1,0 +1,20 @@
+{
+    "run_id": "20261202_130310_a11671d0",
+    "status": "COMPLETED",
+    "experiment": true,
+    "generated_at": "2026-12-02T13:03:10.914615+00:00",
+    "decision": "Retrain",
+    "model": "XGBoost",
+    "reports": [
+        "api_predictions.json",
+        "backend_payload.json",
+        "diagnosis_report.json",
+        "experimental_decision.json",
+        "experimental_drift.json",
+        "experimental_evidently.html",
+        "experimental_evidently.json",
+        "experimental_model_health.json",
+        "model_comparison.json",
+        "selected_model_evaluation.json"
+    ]
+}
